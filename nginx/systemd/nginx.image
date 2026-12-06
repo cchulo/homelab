@@ -1,3 +1,0 @@
-[Image]
-Image=docker.io/jc21/nginx-proxy-manager:2.13.6
-Policy=always

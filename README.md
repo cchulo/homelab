@@ -50,7 +50,6 @@ ansible-playbook -Ki inventory.ini --ask-vault-pass up.yaml --limit servers
 ansible-playbook -Ki inventory.ini up.yaml --limit steamos
 
 # Single service
-ansible-playbook -Ki inventory.ini --ask-vault-pass nginx/up.yaml
 ansible-playbook -Ki inventory.ini --ask-vault-pass forgejo/up.yaml
 ansible-playbook -Ki inventory.ini --ask-vault-pass netbootxyz/up.yaml
 ansible-playbook -Ki inventory.ini steamos/up.yaml
@@ -66,7 +65,6 @@ The `-K` flag prompts for the become (sudo) password, required for firewalld ope
 │   └── tasks.down.yaml     # shared teardown logic
 ├── backup/                 # NFS mount + encrypted volume backup service
 ├── network/                # homelab podman network + firewall port forwards
-├── nginx/                  # Nginx Proxy Manager
 ├── forgejo/                # Forgejo git server
 ├── netbootxyz/             # netboot.xyz PXE boot server
 ├── cockpit/                # Cockpit web console + libvirt
@@ -88,15 +86,9 @@ Quadlets run as rootless Podman under the user's systemd session. Firewall rules
 
 | External | Internal | Purpose |
 |----------|----------|---------|
-| 80/tcp   | 8080/tcp | Nginx HTTP |
-| 443/tcp  | 8443/tcp | Nginx HTTPS |
 | 69/udp   | 8069/udp | netboot.xyz TFTP |
 
 ## Services
-
-### Nginx Proxy Manager
-Web UI: `http://server:8080` / `https://server:8443`
-Admin UI: `http://server:8081`
 
 ### Forgejo
 Web UI: `http://server:3000`
